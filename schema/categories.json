@@ -1,0 +1,14 @@
+{
+  "roads": "Municipal engineering / public works department",
+  "streetlights": "Municipal electrical department",
+  "garbage": "Municipal solid waste management",
+  "water_supply": "Water supply and sewerage board",
+  "drainage": "Municipal storm-water drains department",
+  "electricity": "State electricity distribution company",
+  "stray_animals": "Municipal veterinary / animal husbandry department",
+  "public_health": "Municipal health department",
+  "encroachment": "Municipal town planning / estate department",
+  "noise": "Local police / state pollution control board",
+  "public_transport": "State or city transport corporation",
+  "other": "Ward office"
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Higherbeings-Foundation/civic-complaint-schema/schema/complaint.schema.json",
+  "title": "Civic complaint",
+  "description": "A citizen's complaint about a local public service in India, and where it was routed. Holds no personal data about the person who filed it.",
+  "type": "object",
+  "required": ["id", "created_at", "category", "description", "location", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "category": {
+      "enum": ["roads", "streetlights", "garbage", "water_supply", "drainage", "electricity", "stray_animals", "public_health", "encroachment", "noise", "public_transport", "other"]
+    },
+    "description": { "type": "string", "minLength": 15, "maxLength": 4000 },
+    "language": { "type": "string", "description": "BCP 47 tag of the description, e.g. hi, en-IN, ta.", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+    "location": {
+      "type": "object",
+      "required": ["pincode"],
+      "additionalProperties": false,
+      "properties": {
+        "pincode": { "type": "string", "pattern": "^[1-9][0-9]{5}$" },
+        "locality": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "lat": { "type": "number", "minimum": 6, "maximum": 38 },
+        "lon": { "type": "number", "minimum": 68, "maximum": 98 }
+      }
+    },
+    "routed_to": {
+      "type": "object",
+      "required": ["office", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "office": { "type": "string", "description": "The office responsible, e.g. a ward office or municipal department." },
+        "level": { "enum": ["ward", "municipal", "district", "state", "central"] },
+        "helpline": { "type": "string" },
+        "portal_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "status": { "enum": ["filed", "acknowledged", "in_progress", "resolved", "closed", "rejected"] },
+    "upvotes": { "type": "integer", "minimum": 0 },
+    "duplicate_of": { "type": "string", "description": "id of an earlier complaint about the same problem." }
+  }
+}
